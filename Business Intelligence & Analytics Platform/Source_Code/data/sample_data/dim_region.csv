@@ -1,0 +1,6 @@
+region_id,region_name,country_hub,currency,tax_rate,regional_manager
+REG-NA,North America,New York,USD,0.08,Elena Vance
+REG-EU,Europe,London,USD,0.19,Marcus Weber
+REG-AP,Asia Pacific,Singapore,USD,0.09,Aarav Mehta
+REG-LA,Latin America,Sao Paulo,USD,0.14,Sofia Alvarez
+REG-ME,Middle East & Africa,Dubai,USD,0.05,Tariq Al-Mansoor

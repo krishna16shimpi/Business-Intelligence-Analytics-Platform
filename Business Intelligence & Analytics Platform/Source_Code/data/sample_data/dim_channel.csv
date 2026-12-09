@@ -1,0 +1,6 @@
+channel_id,channel_name,channel_type,commission_rate
+CH-ENT,Direct Enterprise,Outbound,0.08
+CH-PRT,Partner Reseller,Channel,0.14
+CH-DIG,Inbound Digital,Digital,0.03
+CH-SDR,Outbound SDR,Outbound,0.06
+CH-WEB,Self-Serve Web,Digital,0.02

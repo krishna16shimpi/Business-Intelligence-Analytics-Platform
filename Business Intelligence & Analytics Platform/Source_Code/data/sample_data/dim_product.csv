@@ -1,0 +1,21 @@
+product_id,sku,product_name,category,sub_category,unit_price,unit_cost,launch_date
+PRD-101,SKU-ENT-01,Vantage Core Platform,Enterprise Software,BI Core,2400.0,520.0,2023-06-01
+PRD-102,SKU-ENT-02,Vantage Data Fabric,Enterprise Software,ETL & Sync,1850.0,410.0,2023-06-01
+PRD-103,SKU-ENT-03,Vantage Governance Suite,Enterprise Software,Security,1400.0,320.0,2023-06-01
+PRD-104,SKU-ENT-04,Vantage Embedded SDK,Enterprise Software,Developer,1600.0,380.0,2023-06-01
+PRD-105,SKU-ENT-05,Vantage Executive Cockpit,Enterprise Software,Reporting,980.0,210.0,2023-06-01
+PRD-201,SKU-CLD-01,Cloud Warehouse Compute S,Cloud Infrastructure,Compute,650.0,260.0,2023-06-01
+PRD-202,SKU-CLD-02,Cloud Warehouse Compute XL,Cloud Infrastructure,Compute,1950.0,740.0,2023-06-01
+PRD-203,SKU-CLD-03,Managed Lakehouse Storage,Cloud Infrastructure,Storage,880.0,310.0,2023-06-01
+PRD-204,SKU-CLD-04,Real-Time Stream Ingest,Cloud Infrastructure,Streaming,1250.0,450.0,2023-06-01
+PRD-205,SKU-CLD-05,Multi-Region DR Cluster,Cloud Infrastructure,Resilience,1720.0,620.0,2023-06-01
+PRD-301,SKU-ANA-01,Predictive Churn Add-on,Analytics Add-ons,ML Modules,1100.0,240.0,2023-06-01
+PRD-302,SKU-ANA-02,Demand Forecast Engine,Analytics Add-ons,ML Modules,1320.0,290.0,2023-06-01
+PRD-303,SKU-ANA-03,NLQ Semantic Copilot,Analytics Add-ons,AI Copilot,920.0,230.0,2023-06-01
+PRD-304,SKU-ANA-04,Anomaly Watchdog Pack,Analytics Add-ons,Monitoring,780.0,175.0,2023-06-01
+PRD-305,SKU-ANA-05,What-If Scenario Lab,Analytics Add-ons,Simulation,840.0,190.0,2023-06-01
+PRD-401,SKU-SVC-01,Enterprise Onboarding,Managed Services,Implementation,3200.0,1450.0,2023-06-01
+PRD-402,SKU-SVC-02,Dedicated TAM Retainer,Managed Services,Advisory,2750.0,1180.0,2023-06-01
+PRD-403,SKU-SVC-03,Data Migration Accelerator,Managed Services,Migration,2100.0,920.0,2023-06-01
+PRD-404,SKU-SVC-04,24/7 Priority SLA Pack,Managed Services,Support,1150.0,460.0,2023-06-01
+PRD-405,SKU-SVC-05,Executive BI Training,Managed Services,Enablement,690.0,280.0,2023-06-01

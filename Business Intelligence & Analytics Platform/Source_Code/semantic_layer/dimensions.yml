@@ -1,0 +1,61 @@
+dimensions:
+  date:
+    display_name: Date
+    table: dim_date
+    column: date
+    grain: day
+    description: Calendar date across the 24-month analytical window (2024-01-01 to 2025-12-31).
+  month:
+    display_name: Month
+    table: dim_date
+    column: year_month
+    grain: month
+    description: Calendar year-month formatted as YYYY-MM.
+  quarter:
+    display_name: Fiscal Quarter
+    table: dim_date
+    column: fiscal_quarter
+    grain: quarter
+    description: Fiscal quarter identifier (e.g., 2024-Q1).
+  year:
+    display_name: Year
+    table: dim_date
+    column: year
+    grain: year
+    description: Calendar year.
+  region:
+    display_name: Region
+    table: dim_region
+    column: region_name
+    grain: region
+    description: Geographic sales and operations region.
+  product:
+    display_name: Product
+    table: dim_product
+    column: product_name
+    grain: product
+    description: Individual product SKU name.
+  category:
+    display_name: Product Category
+    table: dim_product
+    column: category
+    grain: category
+    description: Top-level product line grouping.
+  channel:
+    display_name: Channel
+    table: dim_channel
+    column: channel_name
+    grain: channel
+    description: Go-to-market acquisition and sales channel.
+  segment:
+    display_name: Customer Segment
+    table: dim_customer
+    column: segment
+    grain: segment
+    description: Commercial account tier (Enterprise, Mid-Market, SMB, Startup).
+  account_tier:
+    display_name: Account Tier
+    table: dim_customer
+    column: account_tier
+    grain: tier
+    description: Contract value classification (Strategic, Growth, Standard).

@@ -1,0 +1,396 @@
+metrics:
+  revenue:
+    display_name: Revenue
+    category: Sales & Growth
+    description: Total net recognized sales revenue after discounts across completed orders.
+    expression: SUM(revenue)
+    base_table: vw_sales_enriched
+    supported_dimensions: [date, month, quarter, year, region, product, category, channel, segment]
+    aggregation: sum
+    format: currency
+    target_direction: higher
+    certified: true
+
+  total_orders:
+    display_name: Total Orders
+    category: Sales & Growth
+    description: Count of distinct customer purchase orders recorded in the sales fact table.
+    expression: COUNT(DISTINCT order_id)
+    base_table: vw_sales_enriched
+    supported_dimensions: [date, month, quarter, year, region, product, category, channel, segment]
+    aggregation: count
+    format: integer
+    target_direction: higher
+    certified: true
+
+  average_order_value:
+    display_name: Average Order Value
+    category: Sales & Growth
+    description: Mean net revenue generated per distinct order.
+    expression: SUM(revenue) / NULLIF(COUNT(DISTINCT order_id), 0)
+    base_table: vw_sales_enriched
+    supported_dimensions: [date, month, quarter, year, region, product, category, channel, segment]
+    aggregation: ratio
+    format: currency
+    target_direction: higher
+    certified: true
+
+  gross_profit:
+    display_name: Gross Profit
+    category: Profitability & Finance
+    description: Net sales revenue minus direct Cost of Goods Sold (COGS).
+    expression: SUM(gross_profit)
+    base_table: vw_sales_enriched
+    supported_dimensions: [date, month, quarter, year, region, product, category, channel, segment]
+    aggregation: sum
+    format: currency
+    target_direction: higher
+    certified: true
+
+  gross_margin:
+    display_name: Gross Margin
+    category: Profitability & Finance
+    description: Share of net revenue retained after deducting direct COGS.
+    expression: SUM(gross_profit) / NULLIF(SUM(revenue), 0)
+    base_table: vw_sales_enriched
+    supported_dimensions: [date, month, quarter, year, region, product, category, channel, segment]
+    aggregation: ratio
+    format: percent
+    target_direction: higher
+    certified: true
+
+  net_profit:
+    display_name: Net Profit
+    category: Profitability & Finance
+    description: Bottom-line profit after COGS, operating expenses, taxes, and financing costs.
+    expression: SUM(net_profit)
+    base_table: vw_finance_summary
+    supported_dimensions: [date, month, quarter, year, region]
+    aggregation: sum
+    format: currency
+    target_direction: higher
+    certified: true
+
+  ebitda:
+    display_name: EBITDA
+    category: Profitability & Finance
+    description: Earnings before interest, taxes, depreciation, and amortization.
+    expression: SUM(ebitda)
+    base_table: vw_finance_summary
+    supported_dimensions: [date, month, quarter, year, region]
+    aggregation: sum
+    format: currency
+    target_direction: higher
+    certified: true
+
+  operating_expenses:
+    display_name: Operating Expenses
+    category: Profitability & Finance
+    description: Total SG&A, R&D, and infrastructure operating expenses.
+    expression: SUM(operating_expenses)
+    base_table: vw_finance_summary
+    supported_dimensions: [date, month, quarter, year, region]
+    aggregation: sum
+    format: currency
+    target_direction: lower
+    certified: true
+
+  customer_acquisition_cost:
+    display_name: Customer Acquisition Cost
+    category: Marketing & Funnel
+    description: Average marketing expenditure required to acquire one converted customer.
+    expression: SUM(spend) / NULLIF(SUM(conversions), 0)
+    base_table: vw_marketing_performance
+    supported_dimensions: [date, month, quarter, year, region, channel]
+    aggregation: ratio
+    format: currency
+    target_direction: lower
+    certified: true
+
+  customer_lifetime_value:
+    display_name: Customer Lifetime Value
+    category: Customer Intelligence
+    description: Estimated cumulative net value generated per customer across contract tenure.
+    expression: AVG(ltv)
+    base_table: vw_customer_360
+    supported_dimensions: [region, segment, channel, account_tier]
+    aggregation: avg
+    format: currency
+    target_direction: higher
+    certified: true
+
+  churn_rate:
+    display_name: Churn Rate
+    category: Customer Intelligence
+    description: Proportion of customers flagged as churned within the evaluated cohort.
+    expression: AVG(CAST(churn_flag AS DOUBLE))
+    base_table: vw_customer_360
+    supported_dimensions: [region, segment, channel, account_tier]
+    aggregation: ratio
+    format: percent
+    target_direction: lower
+    certified: true
+
+  retention_rate:
+    display_name: Retention Rate
+    category: Customer Intelligence
+    description: Proportion of customers actively retained (1 - Churn Rate).
+    expression: 1.0 - AVG(CAST(churn_flag AS DOUBLE))
+    base_table: vw_customer_360
+    supported_dimensions: [region, segment, channel, account_tier]
+    aggregation: ratio
+    format: percent
+    target_direction: higher
+    certified: true
+
+  conversion_rate:
+    display_name: Conversion Rate
+    category: Marketing & Funnel
+    description: Share of marketing leads that convert into paying orders.
+    expression: SUM(conversions) / NULLIF(CAST(SUM(leads) AS DOUBLE), 0)
+    base_table: vw_marketing_performance
+    supported_dimensions: [date, month, quarter, year, region, channel]
+    aggregation: ratio
+    format: percent
+    target_direction: higher
+    certified: true
+
+  return_on_ad_spend:
+    display_name: Return on Ad Spend
+    category: Marketing & Funnel
+    description: Attributed revenue generated per dollar of marketing ad spend.
+    expression: SUM(attributed_revenue) / NULLIF(SUM(spend), 0)
+    base_table: vw_marketing_performance
+    supported_dimensions: [date, month, quarter, year, region, channel]
+    aggregation: ratio
+    format: multiplier
+    target_direction: higher
+    certified: true
+
+  marketing_roi:
+    display_name: Marketing ROI
+    category: Marketing & Funnel
+    description: Net marketing return ratio ((Attributed Revenue - Spend) / Spend).
+    expression: (SUM(attributed_revenue) - SUM(spend)) / NULLIF(SUM(spend), 0)
+    base_table: vw_marketing_performance
+    supported_dimensions: [date, month, quarter, year, region, channel]
+    aggregation: ratio
+    format: percent
+    target_direction: higher
+    certified: true
+
+  click_through_rate:
+    display_name: Click Through Rate
+    category: Marketing & Funnel
+    description: Ratio of ad clicks to total campaign impressions.
+    expression: SUM(clicks) / NULLIF(CAST(SUM(impressions) AS DOUBLE), 0)
+    base_table: vw_marketing_performance
+    supported_dimensions: [date, month, quarter, year, region, channel]
+    aggregation: ratio
+    format: percent
+    target_direction: higher
+    certified: false
+
+  cost_per_click:
+    display_name: Cost Per Click
+    category: Marketing & Funnel
+    description: Average marketing spend per ad click.
+    expression: SUM(spend) / NULLIF(CAST(SUM(clicks) AS DOUBLE), 0)
+    base_table: vw_marketing_performance
+    supported_dimensions: [date, month, quarter, year, region, channel]
+    aggregation: ratio
+    format: currency
+    target_direction: lower
+    certified: false
+
+  cost_per_lead:
+    display_name: Cost Per Lead
+    category: Marketing & Funnel
+    description: Average marketing spend per qualified lead captured.
+    expression: SUM(spend) / NULLIF(CAST(SUM(leads) AS DOUBLE), 0)
+    base_table: vw_marketing_performance
+    supported_dimensions: [date, month, quarter, year, region, channel]
+    aggregation: ratio
+    format: currency
+    target_direction: lower
+    certified: false
+
+  customer_count:
+    display_name: Customer Count
+    category: Customer Intelligence
+    description: Total number of unique active and historical customer accounts.
+    expression: COUNT(DISTINCT customer_id)
+    base_table: vw_customer_360
+    supported_dimensions: [region, segment, channel, account_tier]
+    aggregation: count
+    format: integer
+    target_direction: higher
+    certified: true
+
+  new_customers:
+    display_name: New Customers
+    category: Customer Intelligence
+    description: Count of newly acquired customers during the selected period.
+    expression: COUNT(DISTINCT CASE WHEN signup_date >= DATE '2025-01-01' THEN customer_id END)
+    base_table: vw_customer_360
+    supported_dimensions: [region, segment, channel, account_tier]
+    aggregation: count
+    format: integer
+    target_direction: higher
+    certified: false
+
+  repeat_purchase_rate:
+    display_name: Repeat Purchase Rate
+    category: Customer Intelligence
+    description: Share of customers who completed two or more orders.
+    expression: AVG(CAST(repeat_purchase_flag AS DOUBLE))
+    base_table: vw_customer_360
+    supported_dimensions: [region, segment, channel, account_tier]
+    aggregation: ratio
+    format: percent
+    target_direction: higher
+    certified: true
+
+  revenue_growth:
+    display_name: Revenue Growth
+    category: Sales & Growth
+    description: Period-over-period percentage growth in recognized sales revenue.
+    expression: (SUM(CASE WHEN year = 2025 THEN revenue ELSE 0 END) - SUM(CASE WHEN year = 2024 THEN revenue ELSE 0 END)) / NULLIF(SUM(CASE WHEN year = 2024 THEN revenue ELSE 0 END), 0)
+    base_table: vw_sales_enriched
+    supported_dimensions: [region, product, category, channel, segment]
+    aggregation: ratio
+    format: percent
+    target_direction: higher
+    certified: true
+
+  demand_growth:
+    display_name: Demand Growth
+    category: Sales & Growth
+    description: Year-over-year percentage growth in total unit demand volume.
+    expression: (SUM(CASE WHEN year = 2025 THEN units ELSE 0 END) - SUM(CASE WHEN year = 2024 THEN units ELSE 0 END)) / NULLIF(SUM(CASE WHEN year = 2024 THEN units ELSE 0 END), 0)
+    base_table: vw_sales_enriched
+    supported_dimensions: [region, product, category, channel, segment]
+    aggregation: ratio
+    format: percent
+    target_direction: higher
+    certified: false
+
+  inventory_turnover:
+    display_name: Inventory Turnover
+    category: Operations & Supply
+    description: Average annualized rate at which inventory capacity is fulfilled and cycled.
+    expression: AVG(inventory_turnover)
+    base_table: vw_operations_health
+    supported_dimensions: [date, month, quarter, year, region]
+    aggregation: avg
+    format: decimal
+    target_direction: higher
+    certified: true
+
+  fulfillment_rate:
+    display_name: Fulfillment Rate
+    category: Operations & Supply
+    description: Percentage of received customer orders fulfilled completely on schedule.
+    expression: SUM(orders_fulfilled) / NULLIF(CAST(SUM(orders_received) AS DOUBLE), 0)
+    base_table: vw_operations_health
+    supported_dimensions: [date, month, quarter, year, region]
+    aggregation: ratio
+    format: percent
+    target_direction: higher
+    certified: true
+
+  delayed_order_rate:
+    display_name: Delayed Order Rate
+    category: Operations & Supply
+    description: Percentage of received orders experiencing SLA fulfillment delays.
+    expression: SUM(delayed_orders) / NULLIF(CAST(SUM(orders_received) AS DOUBLE), 0)
+    base_table: vw_operations_health
+    supported_dimensions: [date, month, quarter, year, region]
+    aggregation: ratio
+    format: percent
+    target_direction: lower
+    certified: true
+
+  average_fulfillment_time:
+    display_name: Average Fulfillment Time
+    category: Operations & Supply
+    description: Mean operational cycle time in hours from order intake to delivery.
+    expression: AVG(avg_fulfillment_hours)
+    base_table: vw_operations_health
+    supported_dimensions: [date, month, quarter, year, region]
+    aggregation: avg
+    format: hours
+    target_direction: lower
+    certified: true
+
+  days_sales_outstanding:
+    display_name: Days Sales Outstanding
+    category: Profitability & Finance
+    description: Average number of days required to collect accounts receivable after sale.
+    expression: (AVG(accounts_receivable) / NULLIF(AVG(revenue), 0))
+    base_table: vw_finance_summary
+    supported_dimensions: [date, month, quarter, year, region]
+    aggregation: ratio
+    format: days
+    target_direction: lower
+    certified: true
+
+  cash_flow:
+    display_name: Cash Flow
+    category: Profitability & Finance
+    description: Net operating cash flow generated across business units.
+    expression: SUM(cash_flow)
+    base_table: vw_finance_summary
+    supported_dimensions: [date, month, quarter, year, region]
+    aggregation: sum
+    format: currency
+    target_direction: higher
+    certified: true
+
+  customer_purchase_frequency:
+    display_name: Customer Purchase Frequency
+    category: Customer Intelligence
+    description: Average annualized purchase frequency across customer accounts.
+    expression: AVG(purchase_frequency)
+    base_table: vw_customer_360
+    supported_dimensions: [region, segment, channel, account_tier]
+    aggregation: avg
+    format: decimal
+    target_direction: higher
+    certified: false
+
+  customer_recency:
+    display_name: Customer Recency
+    category: Customer Intelligence
+    description: Mean number of days elapsed since customers' most recent purchase.
+    expression: AVG(recency_days)
+    base_table: vw_customer_360
+    supported_dimensions: [region, segment, channel, account_tier]
+    aggregation: avg
+    format: days
+    target_direction: lower
+    certified: false
+
+  customer_frequency:
+    display_name: Customer Frequency
+    category: Customer Intelligence
+    description: Mean total historical order count per customer (RFM Frequency).
+    expression: AVG(total_orders)
+    base_table: vw_customer_360
+    supported_dimensions: [region, segment, channel, account_tier]
+    aggregation: avg
+    format: decimal
+    target_direction: higher
+    certified: false
+
+  customer_monetary_value:
+    display_name: Customer Monetary Value
+    category: Customer Intelligence
+    description: Mean cumulative revenue contribution per customer (RFM Monetary).
+    expression: AVG(total_revenue)
+    base_table: vw_customer_360
+    supported_dimensions: [region, segment, channel, account_tier]
+    aggregation: avg
+    format: currency
+    target_direction: higher
+    certified: true
